@@ -1,0 +1,4 @@
+# Tree-sitter grammar source for janet
+repo = "https://github.com/sogaiu/tree-sitter-janet-simple"
+rev = "3c1bdcfff374138da03a1db25c75efce623910fe"
+symbol = "tree_sitter_janet_simple"
