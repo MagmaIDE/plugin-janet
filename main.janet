@@ -3,8 +3,6 @@
 # those capabilities when it later fires.
 
 (semantic/register-provider "janet" "treesitter")
-(semantic/register-provider "janet" "lsp")
-
 (when-let [dir (dyn :magma/plugin-dir)]
   (dofile (string dir "/task_parser.janet")))
 
@@ -20,8 +18,6 @@
 
 # ── Formatting ───────────────────────────────────────────────────────────────
 
-(formatter/register "janet" {:command "janet-format" :args @[]})
-
 # ── Janet IDE commands ───────────────────────────────────────────────────────
 
 (command/define "janet-run-current-file"
@@ -36,10 +32,12 @@
 (command/define "janet-doctor"
   (fn [&]
     (def parts @[(string "jlsp:" (if (editor/exe-path) "ok" "missing"))])
-    (each t ["janet" "jpm" "janet-format"]
+    (each t ["janet" "jpm"]
       (array/push parts (string t ":" (if (toolchain/find-extended t) "ok" "missing"))))
     (editor/echo (string "Janet doctor — " (string/join parts "  ")))))
 
 # ── Mode keybindings ─────────────────────────────────────────────────────────
 
 (keymap/set "space c r" "janet-run-current-file" :janet-mode)
+
+(dofile (string (dyn :magma/plugin-dir) "/intel.janet"))

@@ -12,7 +12,6 @@
    :languages ["janet"]
    :extensions {"janet" ["janet" "jdn"]}
    :grammar-symbols {"janet" "tree_sitter_janet_simple"}
-   :lsp {"janet" {:name "jlsp" :janet-script "jlsp/main.janet" :markers ["project.janet"] :single-file true}}
    :toolchain {:id "janet.jpm"
                :language "janet"
                :detect ["project.janet"]
